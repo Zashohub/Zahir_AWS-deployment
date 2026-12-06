@@ -1,0 +1,27 @@
+{
+  "family": "zaher-fullstack-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::880898519488:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "zaher-backend",
+      "image": "880898519488.dkr.ecr.ap-southeast-2.amazonaws.com/zaher-backend:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 5000, "protocol": "tcp" }]
+    },
+    {
+      "name": "zaher-frontend",
+      "image": "880898519488.dkr.ecr.ap-southeast-2.amazonaws.com/zaher-frontend:latest",
+      "essential": true,
+      "portMappings": [{ "containerPort": 3000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "BACKEND_URL", "value": "http://localhost:5000" },
+        { "name": "API_URL", "value": "http://localhost:5000" }
+      ],
+      "dependsOn": [{ "containerName": "zaher-backend", "condition": "START" }]
+    }
+  ]
+}
